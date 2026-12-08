@@ -9,6 +9,7 @@
   --light:#f0d9b5;--dark:#b58863;--good:#629924;--bad:#c33;--accent:#3692e7;
   --size:min(640px, calc(100vh - 40px), calc(100vw - 640px))}
 *{box-sizing:border-box}
+[hidden]{display:none !important}  /* .row sets display and would override it */
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,sans-serif}
 main{display:grid;grid-template-columns:260px auto 300px;gap:20px;padding:20px;
   justify-content:center;align-items:start}
