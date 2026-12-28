@@ -2,6 +2,42 @@
 
 Newest first. The number stands next to the title of the page.
 
+## 2.8, 2026-12-28
+
+Found while trying hard to break the page. While solving:
+
+- A click on the king and then on your own rook moved the king towards the rook, wherever it stood,
+  and failed the puzzle. Now this picks the rook, and castles only where castling is possible.
+- After a wrong move you can take the piece from where it stands: the next move counts from the
+  square where it came from. Before, such a move was forgotten.
+- After "Hint", the first click on the marked piece let go of it again. Now it picks it up.
+- Two quick clicks on "Next puzzle" could hit "Show solution" and fail the new puzzle.
+- iPhone: the first tap after the last move counts. "Next puzzle" and the marks needed two.
+- Letters typed to find an entry in a filter were taken for shortcuts, one of them for "Hint". A
+  key that is held down is one press, and the letters printed on the keys count on all keyboards.
+- "Reset progress" in the middle of a puzzle makes that puzzle new, too.
+
+The window:
+
+- Small windows and strong zoom cut off the board. Now the page scrolls. Otherwise the panels
+  always end inside the window, and a long one scrolls by itself.
+- A puzzle opened from further down the page comes into view with its message and buttons.
+- Nothing jumps any more when the rating changes, or at one point of dragging the board's corner.
+  A button in the settings gives the board its automatic size back.
+
+The list, marks and comments:
+
+- A click in the list of puzzles counts while the list is still scrolling. Home and End work there.
+- "Next puzzle" after "Previous puzzle" returns to all puzzles that you left, says when the filters
+  match nothing more, and goes on down the list after a mark.
+- A vote names the move that failed the puzzle even after you have tried again. "Undo" after
+  sending also works when the page was closed in between.
+- Two tabs, or the Back button of the browser, no longer undo each other's settings and votes.
+- Dictation: "Stop" always works, taking a mark back stops it, and only languages that the browser
+  can write down are offered. In Firefox (from 160) it works without sending the sound anywhere:
+  the browser offers to download a language model first.
+- The theme "Quiet first move" no longer includes checks.
+
 ## 2.7, 2026-12-28
 
 - Four marks instead of thumbs up and down: bad, OK, good, great (keys 1 to 4). Tags and a comment
