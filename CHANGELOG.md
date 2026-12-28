@@ -2,6 +2,12 @@
 
 Newest first. The number stands next to the title of the page.
 
+## 2.6, 2026-12-28
+
+- The board can be resized: drag its bottom right corner. The page remembers the size.
+- The panels keep the most useful things in view in more windows: all three columns from a width of
+  1,200 pixels, two instead of one in tall windows, and buttons above the lower edge.
+
 ## 2.5, 2026-12-28
 
 - After a wrong move the page says whether you had the right piece ("Right piece, wrong square") or
