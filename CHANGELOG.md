@@ -2,6 +2,14 @@
 
 Newest first. The number stands next to the title of the page.
 
+## 2.7, 2026-12-28
+
+- Four marks instead of thumbs up and down: bad, OK, good, great (keys 1 to 4). Tags and a comment
+  can say more. Chrome, Edge and Safari can also write down a spoken comment.
+- Marks are possible for all puzzles that you have played, not only right after the last move. The
+  list shows them and can be filtered by them.
+- Nothing moves under the mouse any more when a puzzle ends.
+
 ## 2.6, 2026-12-28
 
 - The board can be resized: drag its bottom right corner. The page remembers the size.
