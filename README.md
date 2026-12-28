@@ -11,6 +11,7 @@ an issue here with all your votes as a short text, for example
 `atomic-puzzles-votes-1 3c0b749ad7e0.da.f.d1d5`. You see it before you submit it, and your GitHub
 name will be public. If you have no account but know the author, press "Copy" and send them the text.
 
+- [What is new in each version](CHANGELOG.md).
 - Your results and your rating are stored only in your browser.
 - Games: [Lichess open database](https://database.lichess.org) (CC0), August to November 2026.
 - Analysis: Fairy-Stockfish.
