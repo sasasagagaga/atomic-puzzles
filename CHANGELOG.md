@@ -2,6 +2,16 @@
 
 Newest first. The number stands next to the title of the page.
 
+## 2.9, 2026-12-28
+
+- 3,982 puzzles instead of 2,801. June and July 2026 are in, and all other months have been computed
+  again with stricter rules: 1,278 puzzles are new, 97 of the old ones are gone. Your results stay.
+- Doubtful first moves were searched six times longer, so fewer puzzles have a second good one.
+- Later in a puzzle, good moves of which nobody knows for sure that they win are no longer called
+  mistakes: the page takes them for wins and lets you look for the best one.
+- Near repeats are gone, also those with the colours swapped.
+- Levels and ratings are fitted to the players of the new set.
+
 ## 2.8, 2026-12-28
 
 Found while trying hard to break the page. While solving:
