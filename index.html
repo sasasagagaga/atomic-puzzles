@@ -15,7 +15,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,sans-serif}
-main{display:grid;gap:var(--gap);padding:var(--gap);justify-content:center;
+main{width:100vw;display:grid;gap:var(--gap);padding:var(--gap);justify-content:center;
   grid-template:"head board side" auto "list board side" 1fr / 270px var(--size) 340px}
 .panel{background:var(--panel);border-radius:8px;padding:14px;min-width:0}
 .head{grid-area:head}.list{grid-area:list}.side{grid-area:side;align-self:start}
@@ -33,6 +33,7 @@ button.primary:hover:not(:disabled){background:#2f80d4}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 p{margin:8px 0}
+html{overflow-x:clip}
 
 /* head and list */
 #intro{margin-top:6px}
@@ -121,6 +122,8 @@ p{margin:8px 0}
 #moves button[aria-current=true]{background:#454039;font-weight:600}
 #moves .n{color:var(--dim);margin-left:4px}
 #vote{margin:10px 0;padding:10px 0;border-top:1px solid var(--line)}
+/* the thumbs stay where they are when the text changes */
+#vote>.row:first-child{flex-wrap:nowrap;min-height:42px}#voteask{flex:1}
 #vote .thumb{font-size:18px;line-height:1;padding:7px 12px}
 #vote button[aria-pressed=true]{background:#4b5d2f;border-color:var(--good)}
 #vote #down[aria-pressed=true],#why button[aria-pressed=true]{background:#5d3530;border-color:var(--bad)}
@@ -559,7 +562,7 @@ class Board {
     // A piece that was clicked stays selected while the other side moves, as on Lichess.
     const picked = (move || slide) && this.view?.position.board[this.selected];
     if (changed) this.settle();
-    if (changed) this.closeChooser();
+    if (changed || !view.moves) this.closeChooser();
     this.view = view;
     if (this.orientation !== view.orientation) this.turn(view.orientation);
     if (changed) {
@@ -572,6 +575,7 @@ class Board {
       if (!this.drag && !(kept && this.holds(this.selected))) this.selected = -1;
     }
     if (!view.moves && !view.queue) this.queued = null;
+    if (view.side === null) this.selected = -1;
     this.drawBadge();
     this.paint();
     if (this.queued && view.moves) {
@@ -603,7 +607,9 @@ class Board {
     const mover = move && this.men[move.from];
     if (mover && boom.length) {
       // A capture: the piece travels to its target, then everything around it blows up.
-      const blast = () => { this.arrange(target, false); this.blast(boom, move.to); };
+      const blast = () => { this.arrange(target, false); this.blast(boom, move.to);
+        if (this.drag && this.men[this.drag.from] !== this.drag.el) this.cancel();
+        if (this.selected >= 0 && !this.men[this.selected]) this.select(-1); };
       if (!slide) return blast();
       mover.classList.add("moving");
       this.glide(mover, move.from, move.to);
@@ -748,6 +754,7 @@ class Board {
     if (from < 0 || to < 0) return false;
     if (!moves) {
       if (!queue) return false;
+      if (this.holds(to) && !(board[from].toLowerCase() === "k" && board[to].toLowerCase() === "r")) return false;
       this.queued = {from, to};
       this.selected = -1;
       this.paint();
@@ -917,7 +924,7 @@ class Board {
 
   key(e) {
     if (e.key === "Escape") {
-      if (this.chooser) this.chooser.close(); else { this.cancel(); this.select(-1); }
+      if (this.chooser) this.chooser.close(); else { this.cancel(); this.queued = null; this.selected = -1; this.paint(); }
       return e.stopPropagation();
     }
     const step = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1],
@@ -1194,6 +1201,7 @@ function takeBack(ms, then = null) {
   later(ms, () => {
     game.frames.pop();
     game.phase = then ? "wait" : "solve";
+    if (then) board.queued = null;
     game.view = game.frames.length - 1;
     draw({slide: true});
     if (then) later(300, then);
@@ -1426,7 +1434,6 @@ function drawPanel() {
   const {phase, puzzle, frames, view} = game, frame = shown();
   const done = phase === "done", free = phase === "free", solve = phase === "solve";
   const over = done || (free && (!!game.saved || game.settled));
-  $("hint").hidden = $("solution").hidden = done || free;
   $("hint").disabled = $("solution").disabled = !solve;
   $("retry").hidden = !over;
   $("free").hidden = !(done || free || (solve && engine));
@@ -1599,6 +1606,7 @@ let active = 0;             // keyboard position in the list
 let fromTop = true;         // the order is new: "Next puzzle" starts at the top
 const offered = new Set();  // puzzles opened in this visit
 const trail = [];           // for "Previous puzzle"
+let leftBehind = null;      // the unplayed puzzle that "Previous puzzle" left
 const isPlayed = p => !!progress[p.id];
 const statusOf = p => progress[p.id] || "new";
 
@@ -1661,6 +1669,7 @@ function drawList(reveal = false) {
 function choose(puzzle, scroll = false) {
   if (game && game.puzzle !== puzzle) trail.push(game.puzzle);
   offered.add(puzzle);
+  leftBehind = null;
   fromTop = false;
   openPuzzle(puzzle);
   if (scroll) toBoard();
@@ -1670,6 +1679,7 @@ function toBoard() {
 }
 
 function nextPuzzle() {
+  if (visible.includes(leftBehind) && !isPlayed(leftBehind) && leftBehind !== game.puzzle) return choose(leftBehind, true);
   const fresh = p => !isPlayed(p) && !offered.has(p);
   if ($("order").value === "near") {
     arrange();
@@ -1701,7 +1711,7 @@ function filterChanged() {
 $("hint").onclick = hint;
 $("solution").onclick = showSolution;
 $("next").onclick = nextPuzzle;
-$("prev").onclick = () => { if (trail.length) openPuzzle(trail.pop()); toBoard(); };
+$("prev").onclick = () => { if (trail.length) { if (!isPlayed(game.puzzle)) leftBehind ??= game.puzzle; openPuzzle(trail.pop()); } toBoard(); };
 $("retry").onclick = () => { openPuzzle(game.puzzle); toBoard(); };
 $("free").onclick = toggleFree;
 $("first").onclick = () => goTo(0);
@@ -1759,7 +1769,7 @@ window.addEventListener("storage", e => {
   const is = key => e.key === null || e.key === KEYS[key];   // null: everything was cleared
   if (is("progress")) progress = load("progress");
   if (is("rating")) { player = loadPlayer(); drawRating(); }
-  if (is("votes")) { votes = load("votes"); drawOutbox(); }
+  if (is("votes")) { votes = load("votes"); drawOutbox(); if (game) drawPanel(); }
   if (game) drawList();
 });
 window.addEventListener("hashchange", () => {
