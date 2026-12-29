@@ -2,6 +2,18 @@
 
 Newest first. The number stands next to the title of the page.
 
+## 3.2, 2026-12-29
+
+- Marks from the time when there was only 👍 or 👎 no longer count as "Good" or "Bad": two marks
+  cannot say what four can. If you have some, the page tells you above the puzzle list. "Mark again"
+  shows just these puzzles, so that you can choose one of the four marks, and "Delete" removes the
+  old ones. Marks that you gave since version 2.7 stay.
+- A double click on a mark counts as one click. Before, the second click took the mark back.
+- In windows of medium width the page scrolled when you gave a mark, and the buttons moved away from
+  the mouse. Now they stay where they are.
+- Lenient mode, which only works on your own computer: while a refused move is taken back, the board
+  no longer accepts another one.
+
 ## 3.1, 2026-12-29
 
 - Fewer winning moves are called mistakes. After the first move of a puzzle, the engine now thinks
