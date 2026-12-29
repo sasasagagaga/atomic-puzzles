@@ -2,7 +2,7 @@
 
 Play them at <https://sasasagagaga.github.io/atomic-puzzles/>.
 
-3,982 puzzles from real games on Lichess. In each one the opponent has just made a mistake, and
+7,579 puzzles from real games on Lichess. In each one the opponent has just made a mistake, and
 one move punishes it. They are generated automatically and checked by an engine, but nobody has
 looked at them one by one, so some may be flawed.
 
@@ -14,7 +14,7 @@ press "Copy" and send them the text.
 
 - [What is new in each version](CHANGELOG.md).
 - Your results and your rating are stored only in your browser.
-- Games: [Lichess open database](https://database.lichess.org) (CC0), June to November 2026.
+- Games: [Lichess open database](https://database.lichess.org) (CC0), January to November 2026.
 - Analysis: Fairy-Stockfish.
 - Piece images: Colin M.L. Burnett, 3-clause BSD licence (full notice under "Credits" on the page).
 

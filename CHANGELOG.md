@@ -2,6 +2,14 @@
 
 Newest first. The number stands next to the title of the page.
 
+## 3.0, 2026-12-29
+
+- 7,579 puzzles instead of 3,982. January to May 2026 are in, so the set now holds eleven months of
+  games, and 3,610 puzzles are new. Your results stay.
+- 13 older puzzles are gone. A much longer search found that a second first move is good, too.
+- Levels and ratings are fitted again, to the moves of almost twice as many real players. 124 of
+  the older puzzles changed their level.
+
 ## 2.9, 2026-12-28
 
 - 3,982 puzzles instead of 2,801. June and July 2026 are in, and all other months have been computed
