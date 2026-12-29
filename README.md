@@ -2,7 +2,7 @@
 
 Play them at <https://sasasagagaga.github.io/atomic-puzzles/>.
 
-7,579 puzzles from real games on Lichess. In each one the opponent has just made a mistake, and
+7,574 puzzles from real games on Lichess. In each one the opponent has just made a mistake, and
 one move punishes it. They are generated automatically and checked by an engine, but nobody has
 looked at them one by one, so some may be flawed.
 

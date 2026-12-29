@@ -2,6 +2,14 @@
 
 Newest first. The number stands next to the title of the page.
 
+## 3.1, 2026-12-29
+
+- Fewer winning moves are called mistakes. After the first move of a puzzle, the engine now thinks
+  four times longer before it calls a move a mistake, unless the move looks bad at once. 303 moves
+  in 181 puzzles, which the page refused before, now count as wins, and you can look for the best
+  one.
+- 5 puzzles are gone: with the new wins they have too many good moves. Your results stay.
+
 ## 3.0, 2026-12-29
 
 - 7,579 puzzles instead of 3,982. January to May 2026 are in, so the set now holds eleven months of
